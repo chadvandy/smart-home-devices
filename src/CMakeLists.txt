@@ -1,0 +1,1 @@
+target_sources(InitDemo PRIVATE ambient_sensor.cpp registers.cpp)
