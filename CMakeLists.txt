@@ -22,6 +22,12 @@ set(picoVscode ${USERHOME}/.pico-sdk/cmake/pico-vscode.cmake)
 if (EXISTS ${picoVscode})
     include(${picoVscode})
 endif()
+
+# WiFi details.
+set(WIFI_SSID $ENV{WIFI_SSID})
+set(WIFI_PASSWORD $ENV{WIFI_PASSWORD})
+
+
 # ====================================================================================
 set(PICO_BOARD pico_w CACHE STRING "Board type")
 
@@ -39,6 +45,34 @@ pico_sdk_init()
 add_executable(${PROJECT_NAME} src/Init.cpp)
 add_subdirectory("src")
 
+
+# ##############################
+# # Load in external library via git.
+# ##############################
+
+# # Load in the CMake "FetchContent" library to download, build, and install from
+# # git.
+# include(FetchContent)
+
+# # Set variables for Mosquito.
+# set(WITH_TLS FALSE CACHE INTERNAL "Disable TLS / SSL support")
+# set(WITH_THREADING FALSE CACHE INTERNAL "Disable multithread support for Mosquito")
+# set(XSLTPROC FALSE CACHE INTERNAL "Disabling whatever this is")
+
+# # Grab Mosquito, the MQTT library being used.
+# FetchContent_Declare(
+#     mosquito
+#     GIT_REPOSITORY https://github.com/eclipse-mosquitto/mosquitto.git
+#     GIT_TAG        v2.0.22
+# )
+
+# # Expose the library to CMake (to be added in included libraries below)
+# FetchContent_MakeAvailable(mosquito)
+
+
+##############################
+# Set up PICO basics.
+##############################
 pico_set_program_name(${PROJECT_NAME} "Init")
 pico_set_program_version(${PROJECT_NAME} "0.1")
 
@@ -51,7 +85,8 @@ pico_enable_stdio_usb(${PROJECT_NAME} 1)
 
 # Add the standard library to the build
 target_link_libraries(${PROJECT_NAME}
-        pico_stdlib)
+        pico_stdlib
+        )
 
 # Add the standard include files to the build
 target_include_directories(${PROJECT_NAME} PRIVATE

@@ -297,12 +297,7 @@ int main()
 {
     stdio_init_all();
 
-    // Serial.begin()
-
-    // TODO einkTesting
-    // einkTesting();
+    // TODO initialize MQTT client.
 
     buttonTesting();
-
-    // bmeTesting();
 }
